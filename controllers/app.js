@@ -1,14 +1,16 @@
-class UserController {
-    getUsers() {
-        return "Список пользователей";
-    }
+const express = require("express");
+const UserController = require("./controllers/UserController");
 
-    createUser() {
-        return "Пользователь создан";
-    }
-}
+const app = express();
 
-const userController = new UserController();
+app.use(express.json());
 
-console.log(userController.getUsers());
-console.log(userController.createUser());
+app.get("/users", UserController.getAllUsers);
+
+app.get("/users/:id", UserController.getUserById);
+
+app.get("/user-form", UserController.getUserFromForm);
+
+app.listen(3000, () => {
+    console.log("Server started on port 3000");
+});
